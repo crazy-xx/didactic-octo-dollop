@@ -1,0 +1,92 @@
+-- ⛏ DenoScripts Menu with Loading Screen + 6 Buttons
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+
+-- 🔴 Mini Loading Box
+local loadingFrame = Instance.new("Frame", screenGui)
+loadingFrame.Size = UDim2.new(0,400,0,150)
+loadingFrame.Position = UDim2.new(0.5,-200,0.5,-75)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(200,0,0)
+loadingFrame.BorderSizePixel = 0
+Instance.new("UICorner", loadingFrame).CornerRadius = UDim.new(0,20)
+
+local loadingText = Instance.new("TextLabel", loadingFrame)
+loadingText.Size = UDim2.new(1,0,0,40)
+loadingText.Position = UDim2.new(0,0,0,20)
+loadingText.BackgroundTransparency = 1
+loadingText.Text = "Loading DenoScripts..."
+loadingText.TextColor3 = Color3.fromRGB(255,255,255)
+loadingText.TextScaled = true
+loadingText.Font = Enum.Font.GothamBold
+
+local extraText = Instance.new("TextLabel", loadingFrame)
+extraText.Size = UDim2.new(1,0,0,30)
+extraText.Position = UDim2.new(0,0,1,-30)
+extraText.BackgroundTransparency = 1
+extraText.Text = "Egg Randomizer | Auto Age | More..."
+extraText.TextColor3 = Color3.fromRGB(255,255,255)
+extraText.TextScaled = true
+extraText.Font = Enum.Font.Gotham
+
+local progressBarBg = Instance.new("Frame", loadingFrame)
+progressBarBg.Size = UDim2.new(1, -40, 0, 12)
+progressBarBg.Position = UDim2.new(0,20,1,-60)
+progressBarBg.BackgroundColor3 = Color3.fromRGB(80,0,0)
+progressBarBg.BorderSizePixel = 0
+Instance.new("UICorner", progressBarBg).CornerRadius = UDim.new(0,6)
+
+local progressBar = Instance.new("Frame", progressBarBg)
+progressBar.Size = UDim2.new(0,0,1,0)
+progressBar.BackgroundColor3 = Color3.fromRGB(170,0,255)
+progressBar.BorderSizePixel = 0
+Instance.new("UICorner", progressBar).CornerRadius = UDim.new(0,6)
+
+-- Animate loading bar (20s)
+TweenService:Create(progressBar, TweenInfo.new(20), {Size = UDim2.new(1,0,1,0)}):Play()
+task.wait(20)
+loadingFrame:Destroy()
+
+-- 📋 Main Menu (Draggable)
+local mainFrame = Instance.new("Frame", screenGui)
+mainFrame.Size = UDim2.new(0,180,0,260)
+mainFrame.Position = UDim2.new(0,20,0.3,0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+mainFrame.Active = true
+mainFrame.Draggable = true
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0,12)
+
+local title = Instance.new("TextLabel", mainFrame)
+title.Size = UDim2.new(1,0,0,35)
+title.BackgroundTransparency = 1
+title.Text = "⚡ DenoScripts Menu"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+
+-- 🔘 Button function
+local function addButton(name, url, order)
+    local btn = Instance.new("TextButton", mainFrame)
+    btn.Size = UDim2.new(1,-20,0,30)
+    btn.Position = UDim2.new(0,10,0,(40 * order))
+    btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+    btn.Text = name
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.Gotham
+    btn.TextScaled = true
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
+    btn.MouseButton1Click:Connect(function()
+        loadstring(game:HttpGet(url))()
+    end)
+end
+
+-- ✅ All 6 Buttons
+addButton("Egg Randomizer", "https://raw.githubusercontent.com/crazy-xx/Egg/refs/heads/main/Vi", 1)
+addButton("Auto Age", "https://raw.githubusercontent.com/crazy-xx/Auto-age-/refs/heads/main/C1", 2)
+addButton("Mutation Reroller", "https://raw.githubusercontent.com/crazy-xx/Mutation-/refs/heads/main/V1", 3)
+addButton("Pet Duplicator", "https://raw.githubusercontent.com/crazy-xx/Pet-duplicatir/refs/heads/main/Vi", 4)
+addButton("Trade Scam", "https://raw.githubusercontent.com/crazy-xx/Trade-scam-/refs/heads/main/V1", 5)
+addButton("Spawner", "https://raw.githubusercontent.com/veryimportantrr/x/refs/heads/main/gag_visual.lua", 6)
